@@ -37,6 +37,13 @@ def main() -> int:
     if "\n" in line or "\r" in line:
         print("error: prediction must be a single line", file=sys.stderr)
         return 1
+    lowered = line.lower()
+    if "bitcoin" not in lowered and "btc" not in lowered:
+        print("error: prediction must name Bitcoin", file=sys.stderr)
+        return 1
+    if "ai agent" not in lowered and "agent" not in lowered:
+        print("error: prediction must name AI agents", file=sys.stderr)
+        return 1
 
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
